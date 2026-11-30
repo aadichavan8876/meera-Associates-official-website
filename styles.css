@@ -527,6 +527,18 @@ a {
     transition: var(--transition-fast);
 }
 
+.hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 /* PRIMARY NAVIGATION SOCIAL LINKS */
 .nav-social-links {
     display: inline-flex;
@@ -4758,26 +4770,26 @@ body.disclaimer-open {
 
 .company-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
 }
 
-/* Company Card Styling */
+/* Company Card Styling - Compact Size */
 .company-card {
     background: #ffffff;
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    padding: 14px 12px 12px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    padding: 11px 9px 9px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
     position: relative;
     overflow: hidden;
     height: 100%;
-    min-height: 220px;
+    min-height: 175px;
 }
 
 .company-card:hover {
@@ -4787,20 +4799,20 @@ body.disclaimer-open {
 }
 
 .card-logo-container {
-    height: 80px;
+    height: 56px;
     background: #ffffff;
-    border-radius: 8px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    margin-bottom: 8px;
+    padding: 4px;
+    margin-bottom: 5px;
     overflow: hidden;
 }
 
 .company-logo-img {
-    max-width: 90%;
-    max-height: 65px;
+    max-width: 88%;
+    max-height: 46px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -4864,34 +4876,34 @@ body.disclaimer-open {
 }
 
 .company-card-name {
-    font-size: 0.82rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: #0f172a;
-    line-height: 1.35;
+    line-height: 1.25;
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    min-height: 2.2em;
+    min-height: 2em;
 }
 
 .card-meta-row {
     display: flex;
     justify-content: center;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 5px;
 }
 
 .card-isin-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    font-size: 0.7rem;
-    padding: 4px 8px;
-    border-radius: 6px;
+    gap: 4px;
+    font-size: 0.63rem;
+    padding: 2px 5px;
+    border-radius: 4px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     color: #334155;
@@ -4902,7 +4914,7 @@ body.disclaimer-open {
 }
 
 .meta-label {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 700;
     color: #64748b;
     text-transform: uppercase;
@@ -4911,32 +4923,35 @@ body.disclaimer-open {
 
 .card-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: 1fr;
+    gap: 4px;
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 6px;
     border-top: 1px solid #f1f5f9;
 }
 
 .btn-card-details {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    color: #334155;
-    padding: 6px 4px;
-    border-radius: 6px;
-    font-size: 0.72rem;
+    color: #0f172a;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 0.68rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
     font-family: inherit;
     text-align: center;
     white-space: nowrap;
+    width: 100%;
+    letter-spacing: 0.02em;
 }
 
 .btn-card-details:hover {
-    background: #e2e8f0;
-    color: #0f172a;
-    border-color: #94a3b8;
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
 }
 
 .btn-card-enquire {
@@ -5423,8 +5438,8 @@ body.disclaimer-open {
 /* Large Tablets & Small Laptops: 4 Columns */
 @media (max-width: 1100px) {
     .company-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
     }
     .navy-info-banner {
         flex-direction: column;
@@ -5436,8 +5451,8 @@ body.disclaimer-open {
 /* Standard Tablets: 3 Columns */
 @media (max-width: 820px) {
     .company-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
     }
     .directory-controls-bar {
         flex-direction: column;
@@ -8975,4 +8990,261 @@ body.disclaimer-open {
     color: #94a3b8;
     font-size: 0.8rem;
     line-height: 1.5;
+}
+
+/* ==========================================================================
+   GLOBAL FINANCIAL PERFORMANCE TABLES & CHART ENGINE (CANONICAL)
+   ========================================================================== */
+.financials-table-container {
+    overflow-x: auto;
+    margin-top: 14px;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+}
+
+.financials-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: right;
+    min-width: 580px;
+}
+
+.financials-table th {
+    background: #0f2942;
+    color: #ffffff;
+    padding: 12px 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    border: 1px solid #334155;
+}
+
+.financials-table th:first-child {
+    text-align: left;
+}
+
+.financials-table tr:nth-child(even) {
+    background-color: #D9E1F2;
+}
+
+.financials-table tr:nth-child(odd) {
+    background-color: #FFFFFF;
+}
+
+.financials-table td {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.financials-table td:first-child {
+    text-align: left;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* 4 High-Impact KPI Glance Cards */
+.fin-kpi-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.fin-kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fin-kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #0284c7;
+}
+
+.fin-kpi-card.kpi-revenue::before { background: #0284c7; }
+.fin-kpi-card.kpi-ebitda::before  { background: #0d9488; }
+.fin-kpi-card.kpi-pat::before     { background: #d97706; }
+.fin-kpi-card.kpi-eps::before     { background: #7c3aed; }
+
+.fin-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.fin-kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.fin-kpi-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.fin-kpi-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #0284c7;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.fin-kpi-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.fin-kpi-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.fin-pill-growth {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.fin-pill-growth.positive {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Interactive Chart Controls Bar & Canvas */
+.fin-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.fin-metric-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fin-metric-tab {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fin-metric-tab:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+.fin-metric-tab.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.fin-type-toggle {
+    display: flex;
+    gap: 4px;
+}
+
+.fin-type-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fin-type-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.fin-type-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.fin-chart-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    max-height: 400px;
+}
+
+@media (max-width: 992px) {
+    .fin-kpi-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .fin-kpi-summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .fin-controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .fin-chart-canvas-wrapper {
+        height: 300px;
+    }
 }

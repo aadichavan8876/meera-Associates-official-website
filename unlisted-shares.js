@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MEERA ASSOCIATES - UNLISTED SHARES DIRECTORY
  * Official Directory Sequence (#1 to #99)
  * Source: Official Meera Associates Directory
@@ -1477,10 +1477,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render Cards
         gridContainer.innerHTML = filtered.map(comp => `
             <div class="company-card" data-id="${comp.id}">
-                <div class="card-top-bar">
-                    <span class="card-seq-badge">#${comp.seqNo}</span>
-                    <span class="card-category-tag">${comp.category}</span>
-                </div>
                 <div class="card-logo-container">
                     <img src="${comp.logo}" alt="${comp.name} Logo" class="company-logo-img" loading="lazy" onerror="this.onerror=null; this.src='assets/logos/${comp.id}.svg'; if(this.src.indexOf('.png')===-1) this.onerror=function(){this.src='assets/meera_associates_logo.png';};">
                 </div>
@@ -1492,7 +1488,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="card-actions">
                     <button type="button" class="btn-card-details" data-id="${comp.id}">VIEW DETAILS</button>
-                    <button type="button" class="btn-card-enquire" data-company="${comp.name}">ENQUIRE</button>
                 </div>
             </div>
         `).join('');
@@ -1556,6 +1551,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'pl-capital': 'scripts/plindia/plindia.html',
         'plindia': 'scripts/plindia/plindia.html',
         'inox-neo': 'scripts/inoxneo/inoxneo.html',
+        'inox-leasing': 'scripts/inoxleasing/inoxleasing.html',
+        'inox-leasing-finance': 'scripts/inoxleasing/inoxleasing.html',
+        'inoxleasing': 'scripts/inoxleasing/inoxleasing.html',
+        'ilfl': 'scripts/inoxleasing/inoxleasing.html',
         'inox-neo-energies': 'scripts/inoxneo/inoxneo.html',
         'inoxneo': 'scripts/inoxneo/inoxneo.html',
         'hpx': 'scripts/hpx/hpx.html',

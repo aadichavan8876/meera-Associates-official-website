@@ -1,4 +1,4 @@
-/**
+﻿/**
  * MEERA ASSOCIATES - DYNAMIC INTERACTIVES & EFFECTS
  * Features:
  * 1. Shiny Sky-Blue Mouse Follower Light
@@ -265,6 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (hamburgerBtn && navMenu) {
         hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
             navMenu.classList.toggle('active');
         });
     }
@@ -289,6 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', (e) => {
             if (!link.classList.contains('dropdown-toggle') || window.innerWidth > 992) {
                 if (navMenu) navMenu.classList.remove('active');
+                if (hamburgerBtn) hamburgerBtn.classList.remove('active');
                 navLinks.forEach(l => l.classList.remove('active'));
                 link.classList.add('active');
             }
