@@ -1736,3 +1736,29 @@
         font-size: 0.92rem;
     }
 }
+
+/* === SITE-WIDE SLATE CANVAS & SIGNATURE BLOCK PARITY === */
+.ppfas-page-wrap {
+    background: linear-gradient(180deg, #cbd5e1 0%, #b4c2d4 100%) !important;
+}
+
+.ppfas-card,
+.sidebar-brand-card,
+.sidebar-credentials-card,
+.sidebar-peers-card,
+.sidebar-disclaimer-card {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    border-top: 3px solid #0284c7;
+    box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ppfas-card:hover,
+.sidebar-brand-card:hover,
+.sidebar-credentials-card:hover,
+.sidebar-peers-card:hover {
+    border-color: #38bdf8;
+    border-top-color: #00f0ff;
+    box-shadow: 0 14px 28px -6px rgba(2, 132, 199, 0.22), 0 4px 10px rgba(15, 23, 42, 0.08);
+}

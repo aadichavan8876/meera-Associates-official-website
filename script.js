@@ -270,24 +270,61 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Toggle dropdown in mobile view
+    // Toggle dropdown when clicking the small arrow (desktop & mobile) or in mobile view
     dropdownToggles.forEach(toggle => {
         toggle.addEventListener('click', (e) => {
-            if (window.innerWidth <= 992) {
-                // If clicked on mobile arrow / dropdown toggle, toggle sub-menu
-                const parent = toggle.closest('.nav-dropdown');
-                if (parent) {
-                    if (!parent.classList.contains('mobile-open') || e.target.classList.contains('dropdown-caret')) {
-                        e.preventDefault();
-                        parent.classList.toggle('mobile-open');
+            const parent = toggle.closest('.nav-dropdown');
+            if (!parent) return;
+
+            const clickedCaret = !!e.target.closest('.dropdown-caret');
+
+            if (clickedCaret) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const isMobile = window.innerWidth <= 992;
+                const activeClass = isMobile ? 'mobile-open' : 'open';
+                const willOpen = !parent.classList.contains(activeClass);
+
+                // Close any other open dropdowns
+                document.querySelectorAll('.nav-dropdown').forEach(dd => {
+                    if (dd !== parent) {
+                        dd.classList.remove('open', 'mobile-open');
                     }
+                });
+
+                parent.classList.toggle(activeClass, willOpen);
+                return;
+            }
+
+            if (window.innerWidth <= 992) {
+                if (!parent.classList.contains('mobile-open')) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-dropdown').forEach(dd => {
+                        if (dd !== parent) dd.classList.remove('mobile-open');
+                    });
+                    parent.classList.add('mobile-open');
                 }
             }
         });
     });
 
+    // Close open desktop dropdowns when clicking outside or pressing Escape
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown.open').forEach(dd => dd.classList.remove('open'));
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.nav-dropdown').forEach(dd => dd.classList.remove('open', 'mobile-open'));
+        }
+    });
+
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
+            if (e.target.closest('.dropdown-caret')) return;
             if (!link.classList.contains('dropdown-toggle') || window.innerWidth > 992) {
                 if (navMenu) navMenu.classList.remove('active');
                 if (hamburgerBtn) hamburgerBtn.classList.remove('active');

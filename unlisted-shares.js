@@ -1607,7 +1607,20 @@ document.addEventListener('DOMContentLoaded', () => {
         'goodluckdefence': 'scripts/goodluckdefence/goodluckdefence.html',
         'kineco': 'scripts/kineco/kineco.html',
         'kineco-limited': 'scripts/kineco/kineco.html',
-        'kinecolimited': 'scripts/kineco/kineco.html'
+        'kinecolimited': 'scripts/kineco/kineco.html',
+        'zepto': 'scripts/zepto/zepto.html',
+        'zepto-limited': 'scripts/zepto/zepto.html',
+        'ask-investment': 'scripts/askinvestment/askinvestment.html',
+        'askinvestment': 'scripts/askinvestment/askinvestment.html',
+        'ask-investment-managers': 'scripts/askinvestment/askinvestment.html',
+        'polymatech': 'scripts/polymatech/polymatech.html',
+        'polymatech-electronics': 'scripts/polymatech/polymatech.html',
+        'polymatech-electricals': 'scripts/polymatech/polymatech.html',
+        'trl-krosaki': 'scripts/trlkrosaki/trlkrosaki.html',
+        'trlkrosaki': 'scripts/trlkrosaki/trlkrosaki.html',
+        'trl-krosaki-refractories': 'scripts/trlkrosaki/trlkrosaki.html',
+        'mohan-meakin': 'scripts/mohanmeakin/mohanmeakin.html',
+        'mohanmeakin': 'scripts/mohanmeakin/mohanmeakin.html'
     };
 
     // Attach Click Handlers to Cards and Buttons
